@@ -250,14 +250,15 @@ class SiteSettings extends InstallTaskBase implements ContainerFactoryPluginInte
   /**
    * Get an OAuth2 access token for the SNOW API.
    *
-   * Uses the client credentials grant. If a username and password are also
-   * configured, the password grant is used instead.
+   * Uses the client credentials grant.
    *
    * @return string
    *   Access token.
    *
    * @throws \League\OAuth2\Client\Provider\Exception\IdentityProviderException
+   *   If the token endpoint returns an error.
    * @throws \GuzzleHttp\Exception\GuzzleException
+   *   If the token request fails.
    */
   protected function getSnowAccessToken(): string {
     $provider = new GenericProvider([

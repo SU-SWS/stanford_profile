@@ -397,4 +397,3 @@ class SiteSettingsTest extends KernelTestBase {
   }
 
 }
-
