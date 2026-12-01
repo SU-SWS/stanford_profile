@@ -142,6 +142,10 @@ class SiteSettingsTest extends KernelTestBase {
 
     drupal_flush_all_caches();
 
+    // Fetch from SNOW even though this isn't an ACSF environment.
+    $this->setSetting('stanford_profile_snow_test', TRUE);
+    $this->container->set('logger.channel.stanford_profile', $this->createMock(LoggerChannelInterface::class));
+
     $data = json_encode([
       'result' => [
         [
@@ -185,7 +189,7 @@ class SiteSettingsTest extends KernelTestBase {
   protected function runInstallTask($throw_guzzle_exception = NULL) {
     $this->container->set('http_client', $this->getMockGuzzle($throw_guzzle_exception));
     $this->container->set('logger.channel.stanford_profile', $this->createMock(LoggerChannelInterface::class));
-    $plugin = TestSiteSettings::create($this->container, [], '', []);
+    $plugin = SiteSettings::create($this->container, [], '', []);
     $install_state['forms']['install_configure_form']['site_name'] = 'foo bar';
     $plugin->runTask($install_state);
   }
@@ -341,7 +345,7 @@ class SiteSettingsTest extends KernelTestBase {
       });
     $this->container->set('http_client', $client);
 
-    $plugin = TestSiteSettings::create($this->container, [], '', []);
+    $plugin = SiteSettings::create($this->container, [], '', []);
     $install_state['forms']['install_configure_form']['site_name'] = 'foo bar';
     $plugin->runTask($install_state);
 
@@ -367,7 +371,7 @@ class SiteSettingsTest extends KernelTestBase {
     $client->expects($this->never())->method('request');
     $this->container->set('http_client', $client);
 
-    $plugin = TestSiteSettings::create($this->container, [], '', []);
+    $plugin = SiteSettings::create($this->container, [], '', []);
     $install_state['forms']['install_configure_form']['site_name'] = 'foo bar';
     $plugin->runTask($install_state);
 
@@ -394,16 +398,3 @@ class SiteSettingsTest extends KernelTestBase {
 
 }
 
-/**
- * Test class.
- */
-class TestSiteSettings extends SiteSettings {
-
-  /**
-   * {@inheritDoc}
-   */
-  protected static function isAhEnv() {
-    return TRUE;
-  }
-
-}
