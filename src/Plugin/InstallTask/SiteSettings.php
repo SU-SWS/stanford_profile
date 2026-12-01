@@ -40,6 +40,16 @@ class SiteSettings extends InstallTaskBase implements ContainerFactoryPluginInte
   const SNOW_TOKEN_URL = 'https://stanforddev.service-now.com/oauth_token.do';
 
   /**
+   * Authenticate to the SNOW API with HTTP basic auth.
+   */
+  const AUTH_BASIC = 'basic';
+
+  /**
+   * Authenticate to the SNOW API with an OAuth2 bearer token.
+   */
+  const AUTH_OAUTH = 'oauth';
+
+  /**
    * Guzzle service.
    *
    * @var \GuzzleHttp\ClientInterface
@@ -203,14 +213,11 @@ class SiteSettings extends InstallTaskBase implements ContainerFactoryPluginInte
   protected function getSnowData($site_name): ?array {
     $api_url = Settings::get('stanford_profile_snow_api_url', self::SNOW_API);
     try {
-      $token = $this->getSnowAccessToken();
-      $response = $this->client->request('GET', $api_url, [
+      $options = [
         'query' => ['website_address' => $site_name],
-        'headers' => [
-          'Authorization' => "Bearer $token",
-          'Accept' => 'application/json',
-        ],
-      ]);
+        'headers' => ['Accept' => 'application/json'],
+      ];
+      $response = $this->client->request('GET', $api_url, $this->addSnowAuth($options));
 
       $response = json_decode((string) $response->getBody(), TRUE, 512, JSON_THROW_ON_ERROR);
 
@@ -245,6 +252,39 @@ class SiteSettings extends InstallTaskBase implements ContainerFactoryPluginInte
       }
     }
     return NULL;
+  }
+
+  /**
+   * Add the SNOW API credentials to the request options.
+   *
+   * The $settings['stanford_profile_snow_auth'] setting picks the method:
+   * 'basic' (default) for HTTP basic auth, or 'oauth' for an OAuth2 bearer
+   * token. Both use the stanford_profile_snow_api_user and
+   * stanford_profile_snow_api_pass settings as the credentials.
+   *
+   * @param array $options
+   *   Guzzle request options.
+   *
+   * @return array
+   *   Request options with the credentials added.
+   *
+   * @throws \League\OAuth2\Client\Provider\Exception\IdentityProviderException
+   *   If the token endpoint returns an error.
+   * @throws \GuzzleHttp\Exception\GuzzleException
+   *   If the token request fails.
+   */
+  protected function addSnowAuth(array $options): array {
+    $method = Settings::get('stanford_profile_snow_auth', self::AUTH_BASIC);
+    if ($method === self::AUTH_OAUTH) {
+      $options['headers']['Authorization'] = 'Bearer ' . $this->getSnowAccessToken();
+      return $options;
+    }
+
+    $options['auth'] = [
+      Settings::get('stanford_profile_snow_api_user'),
+      Settings::get('stanford_profile_snow_api_pass'),
+    ];
+    return $options;
   }
 
   /**

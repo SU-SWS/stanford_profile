@@ -324,9 +324,43 @@ class SiteSettingsTest extends KernelTestBase {
   }
 
   /**
+   * By default the API request uses HTTP basic auth.
+   */
+  public function testBasicAuth() {
+    $this->setSetting('stanford_profile_snow_api_user', 'foo-user');
+    $this->setSetting('stanford_profile_snow_api_pass', 'foo-pass');
+
+    $response = $this->createMock(ResponseInterface::class);
+    $response->method('getBody')->willReturnReference($this->guzzleResponse);
+
+    $requests = [];
+    $client = $this->createMock(ClientInterface::class);
+    $client->expects($this->never())->method('send');
+    $client->method('request')
+      ->willReturnCallback(function ($method, $uri, $options) use (&$requests, $response) {
+        $requests[] = [$method, $uri, $options];
+        return $response;
+      });
+    $this->container->set('http_client', $client);
+
+    $plugin = SiteSettings::create($this->container, [], '', []);
+    $install_state['forms']['install_configure_form']['site_name'] = 'foo bar';
+    $plugin->runTask($install_state);
+
+    $this->assertCount(1, $requests);
+    $this->assertEquals('GET', $requests[0][0]);
+    $this->assertEquals(['foo-user', 'foo-pass'], $requests[0][2]['auth']);
+    $this->assertArrayNotHasKey('Authorization', $requests[0][2]['headers']);
+
+    drupal_flush_all_caches();
+    $this->assertEquals('foo bar', \Drupal::config('system.site')->get('name'));
+  }
+
+  /**
    * The API request uses the OAuth2 token as a bearer token.
    */
   public function testBearerToken() {
+    $this->setSetting('stanford_profile_snow_auth', SiteSettings::AUTH_OAUTH);
     $response = $this->createMock(ResponseInterface::class);
     $response->method('getBody')->willReturnReference($this->guzzleResponse);
 
@@ -365,6 +399,7 @@ class SiteSettingsTest extends KernelTestBase {
    * If the token endpoint returns an error, no changes will be made.
    */
   public function testMissingToken() {
+    $this->setSetting('stanford_profile_snow_auth', SiteSettings::AUTH_OAUTH);
     $client = $this->createMock(ClientInterface::class);
     $client->method('send')
       ->willReturn($this->getTokenResponse(['error' => 'access_denied']));
