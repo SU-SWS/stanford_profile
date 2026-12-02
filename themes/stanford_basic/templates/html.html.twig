@@ -78,7 +78,10 @@
         </script>
         {% else %}
         <script>
-          gtag('config', 'G-BECJQXLNCY', {cookie_domain: window.location.host, cookie_prefix: "sws", "ga-expire": 15552000});
+          // The GA module skips gtag.js for excluded roles, so gtag may be undefined.
+          if (typeof gtag === 'function') {
+            gtag('config', 'G-BECJQXLNCY', {cookie_domain: window.location.host, cookie_prefix: "sws", "ga-expire": 15552000});
+          }
         </script>
         {% endif %}
       {% endif %}

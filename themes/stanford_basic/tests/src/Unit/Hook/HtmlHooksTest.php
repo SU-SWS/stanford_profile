@@ -139,6 +139,22 @@ class HtmlHooksTest extends UnitTestCase {
   }
 
   /**
+   * Builds a mocked ImmutableConfig for google_analytics.settings.
+   */
+  protected function mockGaConfig(string $account, string $pages = '', int $mode = 0): ImmutableConfig {
+    $config = $this->createMock(ImmutableConfig::class);
+    $config->method('get')->willReturnMap([
+      ['account', $account],
+      ['visibility.request_path_pages', $pages],
+      ['visibility.request_path_mode', $mode],
+    ]);
+    $config->method('getCacheContexts')->willReturn([]);
+    $config->method('getCacheTags')->willReturn(['config:google_analytics.settings']);
+    $config->method('getCacheMaxAge')->willReturn(-1);
+    return $config;
+  }
+
+  /**
    * Sets up the config factory mock for theme and analytics settings.
    *
    * Sets up the configFactory mock to return the given config for
@@ -377,9 +393,7 @@ class HtmlHooksTest extends UnitTestCase {
     $this->pathMatcher->method('isFrontPage')->willReturn(TRUE);
     $this->moduleHandler->method('moduleExists')->with('google_analytics')->willReturn(TRUE);
 
-    $gaConfig = $this->createMock(ImmutableConfig::class);
-    $gaConfig->method('get')->with('account')->willReturn('UA-12345');
-    $this->mockConfigFactory($this->mockThemeSettingsConfig(), $gaConfig);
+    $this->mockConfigFactory($this->mockThemeSettingsConfig(), $this->mockGaConfig('UA-12345'));
 
     $variables = ['attributes' => []];
     $this->hooks->preprocessHtml($variables);
@@ -400,14 +414,78 @@ class HtmlHooksTest extends UnitTestCase {
     $this->pathMatcher->method('isFrontPage')->willReturn(TRUE);
     $this->moduleHandler->method('moduleExists')->with('google_analytics')->willReturn(TRUE);
 
-    $gaConfig = $this->createMock(ImmutableConfig::class);
-    $gaConfig->method('get')->with('account')->willReturn('');
-    $this->mockConfigFactory($this->mockThemeSettingsConfig(), $gaConfig);
+    $this->mockConfigFactory($this->mockThemeSettingsConfig(), $this->mockGaConfig(''));
 
     $variables = ['attributes' => []];
     $this->hooks->preprocessHtml($variables);
 
+    $this->assertTrue($variables['add_global_ga']);
     $this->assertFalse($variables['ga_module_enabled']);
+  }
+
+  /**
+   * Paths excluded in the GA module's visibility settings get no tracker.
+   */
+  public function testPreprocessHtmlGaExcludedPath(): void {
+    $_ENV['AH_SITE_ENVIRONMENT'] = 'prod';
+    $this->themeSettingsProvider->method('getSetting')->willReturn([]);
+    $this->pathMatcher->method('isFrontPage')->willReturn(FALSE);
+    $this->currentPathStack->method('getPath')->willReturn('/saml_login');
+    $this->aliasManager->method('getAliasByPath')->willReturn('/saml_login');
+    $this->pathMatcher->method('matchPath')
+      ->with('/saml_login', "/user/*\r\n/saml_login")
+      ->willReturn(TRUE);
+    $this->moduleHandler->method('moduleExists')->with('google_analytics')->willReturn(TRUE);
+    $this->mockConfigFactory($this->mockThemeSettingsConfig(), $this->mockGaConfig('G-12345', "/user/*\r\n/saml_login"));
+
+    $variables = ['attributes' => []];
+    $this->hooks->preprocessHtml($variables);
+
+    $this->assertFalse($variables['add_global_ga']);
+    $this->assertFalse($variables['ga_module_enabled']);
+    $this->assertContains('url.path', $variables['#cache']['contexts']);
+    $this->assertContains('config:google_analytics.settings', $variables['#cache']['tags']);
+  }
+
+  /**
+   * The internal path is checked too when it differs from the alias.
+   */
+  public function testPreprocessHtmlGaExcludedInternalPath(): void {
+    $_ENV['AH_SITE_ENVIRONMENT'] = 'prod';
+    $this->themeSettingsProvider->method('getSetting')->willReturn([]);
+    $this->pathMatcher->method('isFrontPage')->willReturn(FALSE);
+    $this->currentPathStack->method('getPath')->willReturn('/user/5');
+    $this->aliasManager->method('getAliasByPath')->willReturn('/people/jane');
+    $this->pathMatcher->method('matchPath')->willReturnMap([
+      ['/people/jane', '/user/*', FALSE],
+      ['/user/5', '/user/*', TRUE],
+    ]);
+    $this->moduleHandler->method('moduleExists')->with('google_analytics')->willReturn(TRUE);
+    $this->mockConfigFactory($this->mockThemeSettingsConfig(), $this->mockGaConfig('G-12345', '/user/*'));
+
+    $variables = ['attributes' => []];
+    $this->hooks->preprocessHtml($variables);
+
+    $this->assertFalse($variables['add_global_ga']);
+  }
+
+  /**
+   * In "only the listed pages" mode, unlisted paths get no tracker.
+   */
+  public function testPreprocessHtmlGaOnlyListedPagesMode(): void {
+    $_ENV['AH_SITE_ENVIRONMENT'] = 'prod';
+    $this->themeSettingsProvider->method('getSetting')->willReturn([]);
+    $this->pathMatcher->method('isFrontPage')->willReturn(FALSE);
+    $this->currentPathStack->method('getPath')->willReturn('/node/1');
+    $this->aliasManager->method('getAliasByPath')->willReturn('/about');
+    $this->pathMatcher->method('matchPath')->willReturn(FALSE);
+    $this->moduleHandler->method('moduleExists')->with('google_analytics')->willReturn(TRUE);
+    $this->mockConfigFactory($this->mockThemeSettingsConfig(), $this->mockGaConfig('G-12345', '/news/*', 1));
+
+    $variables = ['attributes' => []];
+    $this->hooks->preprocessHtml($variables);
+
+    $this->assertFalse($variables['add_global_ga']);
   }
 
 }
