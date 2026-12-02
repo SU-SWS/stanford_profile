@@ -6,6 +6,7 @@ namespace Drupal\stanford_basic\Hook;
 
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Config\ImmutableConfig;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Extension\ThemeSettingsProvider;
 use Drupal\Core\Hook\Attribute\Hook;
@@ -78,10 +79,45 @@ class HtmlHooks {
     if (isset($_ENV['AH_SITE_ENVIRONMENT'])) {
       $variables['add_global_ga'] = TRUE;
       if ($this->moduleHandler->moduleExists('google_analytics')) {
-        $variables['ga_module_enabled'] = !empty($this->configFactory->get('google_analytics.settings')
-          ->get('account'));
+        $ga_settings = $this->configFactory->get('google_analytics.settings');
+        CacheableMetadata::createFromRenderArray($variables)
+          ->addCacheableDependency($ga_settings)
+          ->addCacheContexts(['url.path'])
+          ->applyTo($variables);
+
+        // Respect the GA module's page visibility settings so paths excluded
+        // there are not tracked by the global tracker either.
+        $variables['add_global_ga'] = $this->gaTracksCurrentPath($ga_settings);
+        $variables['ga_module_enabled'] = $variables['add_global_ga'] && !empty($ga_settings->get('account'));
       }
     }
+  }
+
+  /**
+   * Check the current path against the GA module's page visibility settings.
+   *
+   * Mirrors the request path check in google_analytics_page_attachments().
+   *
+   * @param \Drupal\Core\Config\ImmutableConfig $ga_settings
+   *   The google_analytics.settings config.
+   *
+   * @return bool
+   *   TRUE if the current path should be tracked.
+   */
+  protected function gaTracksCurrentPath(ImmutableConfig $ga_settings): bool {
+    $pages = mb_strtolower((string) $ga_settings->get('visibility.request_path_pages'));
+    if ($pages === '') {
+      return TRUE;
+    }
+
+    $path = $this->currentPathStack->getPath();
+    $alias = mb_strtolower($this->aliasManager->getAliasByPath($path));
+    $match = $this->pathMatcher->matchPath($alias, $pages)
+      || ($path !== $alias && $this->pathMatcher->matchPath($path, $pages));
+
+    // Mode 0: track every page except those listed. Mode 1: only those listed.
+    $mode = (int) $ga_settings->get('visibility.request_path_mode');
+    return $mode === 0 ? !$match : $match;
   }
 
 }
