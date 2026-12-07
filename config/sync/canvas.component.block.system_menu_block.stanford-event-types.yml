@@ -1,0 +1,27 @@
+uuid: d162a555-64df-43da-be3c-74547fcc8cb2
+langcode: en
+status: false
+dependencies:
+  config:
+    - system.menu.stanford-event-types
+  module:
+    - system
+active_version: e8f51afe6bfdacfd
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'system_menu_block:stanford-event-types'
+        label: 'Event Types'
+        label_display: '0'
+        provider: system
+        level: 1
+        depth: null
+        expand_all_items: false
+    fallback_metadata:
+      slot_definitions: null
+label: 'Event Types'
+id: block.system_menu_block.stanford-event-types
+provider: system
+source: block
+source_local_id: 'system_menu_block:stanford-event-types'

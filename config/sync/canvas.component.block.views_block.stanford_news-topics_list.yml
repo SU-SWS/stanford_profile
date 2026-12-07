@@ -1,0 +1,27 @@
+uuid: 301fdeef-4522-4942-89aa-116364399776
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_news
+  module:
+    - views
+active_version: 8c99918c2f2faab1
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_news-topics_list'
+        label: 'News: Topics Links - With Filter'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'News: Topics Links - With Filter'
+id: block.views_block.stanford_news-topics_list
+provider: views
+source: block
+source_local_id: 'views_block:stanford_news-topics_list'

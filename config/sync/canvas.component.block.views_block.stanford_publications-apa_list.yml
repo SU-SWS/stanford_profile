@@ -1,0 +1,26 @@
+uuid: c7945c40-ff48-43b9-8775-5fd81407e386
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_publications
+  module:
+    - views
+active_version: 8d85567bc5dbd591
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_publications-apa_list'
+        label: 'Publications: APA List'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'Publications: APA List'
+id: block.views_block.stanford_publications-apa_list
+provider: views
+source: block
+source_local_id: 'views_block:stanford_publications-apa_list'

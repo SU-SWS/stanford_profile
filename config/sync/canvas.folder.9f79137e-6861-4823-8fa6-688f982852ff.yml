@@ -1,0 +1,13 @@
+uuid: 9f79137e-6861-4823-8fa6-688f982852ff
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.views_block.taxonomy_term_pages-people_terms
+    - canvas.component.block.views_block.taxonomy_term_pages-results_for
+name: 'Taxonomy Terms (Views)'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.views_block.taxonomy_term_pages-people_terms
+  - block.views_block.taxonomy_term_pages-results_for

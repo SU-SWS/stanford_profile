@@ -1,0 +1,27 @@
+uuid: 8850d058-bb95-4451-9cca-ffb4d5375c52
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_news
+  module:
+    - views
+active_version: bf262c0ef6a4327d
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_news-vertical_teaser_term'
+        label: 'News: Vertical Teaser Term'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'News: Vertical Teaser Term'
+id: block.views_block.stanford_news-vertical_teaser_term
+provider: views
+source: block
+source_local_id: 'views_block:stanford_news-vertical_teaser_term'

@@ -1,0 +1,26 @@
+uuid: b0853c68-5e85-49a1-a858-e3372ff0a951
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.media_content
+  module:
+    - views
+active_version: ce4007f9a0fa8536
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:media_content-list'
+        label: 'Default List'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'Default List'
+id: block.views_block.media_content-list
+provider: views
+source: block
+source_local_id: 'views_block:media_content-list'

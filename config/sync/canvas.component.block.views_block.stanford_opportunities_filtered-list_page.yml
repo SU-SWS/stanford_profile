@@ -1,0 +1,26 @@
+uuid: 7dbe0af2-c7bb-45cf-bbf2-3f7d9ef695c0
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_opportunities_filtered
+  module:
+    - views
+active_version: 228f29759f2ba76f
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_opportunities_filtered-list_page'
+        label: 'Opportunities - Filtered: Default List'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'Opportunities - Filtered: Default List'
+id: block.views_block.stanford_opportunities_filtered-list_page
+provider: views
+source: block
+source_local_id: 'views_block:stanford_opportunities_filtered-list_page'

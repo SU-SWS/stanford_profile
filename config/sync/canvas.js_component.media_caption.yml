@@ -1,0 +1,35 @@
+uuid: cf2cfc53-ae0f-40b1-8f47-3377cbc6e07b
+langcode: en
+status: true
+dependencies: {  }
+machineName: media_caption
+name: 'Media with Caption'
+type: external
+required: {  }
+props:
+  image:
+    type: object
+    $ref: 'json-schema-definitions://canvas.module/image'
+    title: Image
+  videoUrl:
+    type: string
+    format: uri
+    title: 'Video URL'
+    description: "A YouTube or Vimeo url. Used when there's no image."
+  caption:
+    type: string
+    contentMediaType: text/html
+    x-formatting-context: block
+    title: Caption
+  link:
+    type: string
+    format: uri-reference
+    title: Link
+  linkText:
+    type: string
+    title: 'Link text'
+    examples:
+      - 'Learn more'
+slots: {  }
+translatableStrings: {  }
+dataDependencies: {  }

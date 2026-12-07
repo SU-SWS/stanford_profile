@@ -1,0 +1,27 @@
+uuid: d5b39b54-6352-4f12-86f8-75432e506dbb
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.views_block.stanford_news-block_1
+    - canvas.component.block.views_block.stanford_news-related_person
+    - canvas.component.block.views_block.stanford_news-spotlight_card_grid
+    - canvas.component.block.views_block.stanford_news-spotlight_card_grid_no_date
+    - canvas.component.block.views_block.stanford_news-term_block
+    - canvas.component.block.views_block.stanford_news-topics_list
+    - canvas.component.block.views_block.stanford_news-vertical_cards
+    - canvas.component.block.views_block.stanford_news-vertical_teaser_term
+    - canvas.component.block.views_block.stanford_news-vertical_teaser_term_list
+name: 'News Lists (Views)'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.views_block.stanford_news-block_1
+  - block.views_block.stanford_news-related_person
+  - block.views_block.stanford_news-spotlight_card_grid
+  - block.views_block.stanford_news-spotlight_card_grid_no_date
+  - block.views_block.stanford_news-term_block
+  - block.views_block.stanford_news-topics_list
+  - block.views_block.stanford_news-vertical_cards
+  - block.views_block.stanford_news-vertical_teaser_term
+  - block.views_block.stanford_news-vertical_teaser_term_list

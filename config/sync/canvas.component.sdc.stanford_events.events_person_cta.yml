@@ -1,0 +1,50 @@
+uuid: 196ec8a4-8837-44b0-ac71-0e0962904922
+langcode: en
+status: true
+dependencies:
+  module:
+    - stanford_events
+active_version: 7497d0c3d93062d7
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        name:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        title:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        url:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+    fallback_metadata:
+      slot_definitions:
+        image:
+          title: Image
+label: 'Events Person CTA'
+id: sdc.stanford_events.events_person_cta
+provider: stanford_events
+source: sdc
+source_local_id: 'stanford_events:events_person_cta'

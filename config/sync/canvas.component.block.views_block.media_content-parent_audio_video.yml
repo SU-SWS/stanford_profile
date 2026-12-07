@@ -1,0 +1,27 @@
+uuid: 9ec4e03d-2ff8-4ea8-9d5a-c3d5a5e50e31
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.media_content
+  module:
+    - views
+active_version: bf36f825448056ff
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:media_content-parent_audio_video'
+        label: 'Parent Audio/Visual'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Parent Audio/Visual'
+id: block.views_block.media_content-parent_audio_video
+provider: views
+source: block
+source_local_id: 'views_block:media_content-parent_audio_video'

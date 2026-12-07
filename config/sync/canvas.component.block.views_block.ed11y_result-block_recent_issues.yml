@@ -1,0 +1,27 @@
+uuid: fbf7477f-f66c-4b2b-9fa0-379bc115acf4
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.ed11y_result
+  module:
+    - views
+active_version: ed465ffa7090d7e2
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:ed11y_result-block_recent_issues'
+        label: 'Editoria11y - Recent alerts'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Editoria11y - Recent alerts'
+id: block.views_block.ed11y_result-block_recent_issues
+provider: views
+source: block
+source_local_id: 'views_block:ed11y_result-block_recent_issues'

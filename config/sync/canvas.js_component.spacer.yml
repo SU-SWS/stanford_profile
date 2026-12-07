@@ -1,0 +1,25 @@
+uuid: e15df5ba-c82f-45d0-ac44-aea6b7a82a5f
+langcode: en
+status: true
+dependencies: {  }
+machineName: spacer
+name: Spacer
+type: external
+required: {  }
+props:
+  size:
+    type: string
+    enum:
+      - standard
+      - reduced
+      - minimal
+    'meta:enum':
+      standard: Standard
+      reduced: Reduced
+      minimal: Minimal
+    title: Size
+    examples:
+      - standard
+slots: {  }
+translatableStrings: {  }
+dataDependencies: {  }

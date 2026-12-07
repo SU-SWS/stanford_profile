@@ -1,0 +1,27 @@
+uuid: 51940812-dee2-4ddc-9c83-7ff2e20396e6
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_person
+  module:
+    - views
+active_version: 7d1efbbfb6a1bf7f
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_person-term_page_grid'
+        label: 'People: Taxonomy Term Page Grid'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'People: Taxonomy Term Page Grid'
+id: block.views_block.stanford_person-term_page_grid
+provider: views
+source: block
+source_local_id: 'views_block:stanford_person-term_page_grid'

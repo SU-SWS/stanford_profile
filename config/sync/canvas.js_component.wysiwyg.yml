@@ -1,0 +1,19 @@
+uuid: 7f42ed5e-c9b9-4d37-ba17-c4decfa59307
+langcode: en
+status: true
+dependencies: {  }
+machineName: wysiwyg
+name: WYSIWYG
+type: external
+required: {  }
+props:
+  body:
+    type: string
+    contentMediaType: text/html
+    x-formatting-context: block
+    title: Body
+    examples:
+      - '<p>Enter some text...</p>'
+slots: {  }
+translatableStrings: {  }
+dataDependencies: {  }

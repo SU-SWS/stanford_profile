@@ -1,0 +1,15 @@
+uuid: dde67c07-d373-4708-ae2a-460097deda89
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.views_block.ed11y_action-recent_dismissals
+    - canvas.component.block.views_block.ed11y_result-block_recent_issues
+    - canvas.component.block.views_block.ed11y_result-block_top_issues
+name: Editoria11y
+configEntityTypeId: component
+weight: 0
+items:
+  - block.views_block.ed11y_action-recent_dismissals
+  - block.views_block.ed11y_result-block_recent_issues
+  - block.views_block.ed11y_result-block_top_issues

@@ -1,0 +1,21 @@
+uuid: 4c4f1663-e73d-4ce7-a2c2-5ae8fd9e4382
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.views_block.media_content-after_first_media
+    - canvas.component.block.views_block.media_content-card_grid
+    - canvas.component.block.views_block.media_content-list
+    - canvas.component.block.views_block.media_content-parent_audio_video
+    - canvas.component.block.views_block.media_content-related_person
+    - canvas.component.block.views_block.media_content-related_series
+name: 'Audio/Visual Lists (Views)'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.views_block.media_content-after_first_media
+  - block.views_block.media_content-card_grid
+  - block.views_block.media_content-list
+  - block.views_block.media_content-parent_audio_video
+  - block.views_block.media_content-related_person
+  - block.views_block.media_content-related_series

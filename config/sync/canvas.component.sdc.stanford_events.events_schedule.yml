@@ -1,0 +1,54 @@
+uuid: 04ad9117-361e-4891-9f11-a9c93c43612b
+langcode: en
+status: true
+dependencies:
+  module:
+    - stanford_events
+active_version: 83821c20579161bd
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        time:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        headline:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        url:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+    fallback_metadata:
+      slot_definitions:
+        description:
+          title: Description
+        location:
+          title: Location
+        speakers:
+          title: Speakers
+label: 'Events Schedule'
+id: sdc.stanford_events.events_schedule
+provider: stanford_events
+source: sdc
+source_local_id: 'stanford_events:events_schedule'

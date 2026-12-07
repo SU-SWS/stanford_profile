@@ -1,0 +1,49 @@
+uuid: a8902ca6-4ff6-49ea-8166-e0d528584987
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.js_component.spacer
+  module:
+    - options
+active_version: 953e9877bb4cca97
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        size:
+          required: false
+          field_type: list_string
+          field_storage_settings:
+            allowed_values_function: canvas_load_allowed_values_for_component_prop
+          field_instance_settings: {  }
+          field_widget: options_select
+          default_value:
+            -
+              value: standard
+          expression: ℹ︎list_string␟value
+          derived_schema_metadata: {  }
+    fallback_metadata:
+      slot_definitions: {  }
+  27b981a73af4b98a:
+    settings:
+      prop_field_definitions:
+        height:
+          required: true
+          field_type: list_string
+          field_storage_settings:
+            allowed_values_function: canvas_load_allowed_values_for_component_prop
+          field_instance_settings: {  }
+          field_widget: options_select
+          default_value:
+            -
+              value: medium
+          expression: ℹ︎list_string␟value
+          derived_schema_metadata: {  }
+    fallback_metadata:
+      slot_definitions: {  }
+label: Spacer
+id: js.spacer
+provider: null
+source: js
+source_local_id: spacer

@@ -1,0 +1,22 @@
+uuid: ea8bb520-ecd6-4593-92bb-35cb17bed461
+langcode: en
+status: true
+dependencies:
+  module:
+    - stanford_news
+active_version: 349119051a63c3d1
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: signup_block
+        label: 'Newsletter Signup'
+        label_display: '0'
+        provider: stanford_news
+    fallback_metadata:
+      slot_definitions: null
+label: 'Newsletter Signup'
+id: block.signup_block
+provider: stanford_news
+source: block
+source_local_id: signup_block

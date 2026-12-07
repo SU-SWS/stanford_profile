@@ -1,0 +1,35 @@
+uuid: 8a4d1c91-392b-442d-839a-d8da9e740efa
+langcode: en
+status: true
+dependencies: {  }
+machineName: gallery
+name: Gallery
+type: external
+required: {  }
+props:
+  heading:
+    type: string
+    title: Heading
+  description:
+    type: string
+    contentMediaType: text/html
+    x-formatting-context: block
+    title: Description
+  images:
+    type: array
+    items:
+      type: object
+      $ref: 'json-schema-definitions://canvas.module/image'
+    title: Images
+  link:
+    type: string
+    format: uri-reference
+    title: Link
+  linkText:
+    type: string
+    title: 'Link text'
+    examples:
+      - 'View more'
+slots: {  }
+translatableStrings: {  }
+dataDependencies: {  }
