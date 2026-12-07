@@ -1,0 +1,111 @@
+uuid: fa12e1e6-8a3e-4954-8177-892a09d191e9
+langcode: en
+status: true
+dependencies: {  }
+machineName: stat_card
+name: 'Stat Card'
+type: external
+required:
+  - stat
+props:
+  stat:
+    type: string
+    title: Statistic
+    description: 'Starts with a number, or a dollar sign and a number, to count up. For example 95%, $4.2M.'
+    examples:
+      - 95%
+  superHeader:
+    type: string
+    title: 'Super header'
+  heading:
+    type: string
+    title: Heading
+    examples:
+      - 'of students'
+  headingLevel:
+    type: string
+    enum:
+      - h2
+      - h3
+      - h4
+      - div
+    'meta:enum':
+      h2: 'Heading 2'
+      h3: 'Heading 3'
+      h4: 'Heading 4'
+      div: 'Not a heading'
+    title: 'Heading level'
+    examples:
+      - h2
+  hideHeading:
+    type: boolean
+    title: 'Hide heading visually'
+    description: 'Keep the heading for screen readers only.'
+    examples:
+      - false
+  body:
+    type: string
+    contentMediaType: text/html
+    x-formatting-context: block
+    title: Body
+  image:
+    type: object
+    $ref: 'json-schema-definitions://canvas.module/image'
+    title: Image
+  link:
+    type: string
+    format: uri-reference
+    title: Link
+  linkText:
+    type: string
+    title: 'Link text'
+    examples:
+      - 'Learn more'
+  linkStyle:
+    type: string
+    enum:
+      - link
+      - button
+    'meta:enum':
+      link: Link
+      button: Button
+    title: 'Link style'
+    examples:
+      - link
+  backgroundColor:
+    type: string
+    enum:
+      - white
+      - fog-light
+      - black
+      - cool-grey
+      - stone-dark
+      - cardinal-red
+      - plum
+      - lagunita
+      - palo-alto
+      - poppy
+      - spirited
+    'meta:enum':
+      white: White
+      fog-light: 'Fog light'
+      black: Black
+      cool-grey: 'Cool grey'
+      stone-dark: 'Stone dark'
+      cardinal-red: 'Cardinal red'
+      plum: Plum
+      lagunita: Lagunita
+      palo-alto: 'Palo Alto'
+      poppy: Poppy
+      spirited: Spirited
+    title: 'Background color'
+    examples:
+      - white
+  centered:
+    type: boolean
+    title: 'Center text'
+    examples:
+      - false
+slots: {  }
+translatableStrings: {  }
+dataDependencies: {  }

@@ -1,0 +1,13 @@
+uuid: bc50ecd1-fc88-4e1b-87ef-ad865758ae19
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.simple_block.su_spotlight_label
+    - canvas.component.block.simple_block.su_unpublished_site_banner
+name: 'Simple block'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.simple_block.su_spotlight_label
+  - block.simple_block.su_unpublished_site_banner

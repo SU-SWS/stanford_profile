@@ -1,0 +1,27 @@
+uuid: 8025e99e-7d9d-437f-b6f8-2b47bebd358c
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_courses
+  module:
+    - views
+active_version: 25bdf0acbd3d877c
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_courses-taxonomy_term_page_list'
+        label: 'Courses: Taxonomy Term Page List'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Courses: Taxonomy Term Page List'
+id: block.views_block.stanford_courses-taxonomy_term_page_list
+provider: views
+source: block
+source_local_id: 'views_block:stanford_courses-taxonomy_term_page_list'

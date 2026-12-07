@@ -1,0 +1,27 @@
+uuid: 16b53739-51d4-4270-8420-3325bc2a7b67
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_news
+  module:
+    - views
+active_version: 36677cf4d331b95e
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_news-vertical_teaser_term_list'
+        label: 'News: Cards - With Filter'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'News: Cards - With Filter'
+id: block.views_block.stanford_news-vertical_teaser_term_list
+provider: views
+source: block
+source_local_id: 'views_block:stanford_news-vertical_teaser_term_list'

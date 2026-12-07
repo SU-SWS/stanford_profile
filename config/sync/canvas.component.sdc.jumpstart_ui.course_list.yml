@@ -1,0 +1,67 @@
+uuid: a6cb5290-e69d-451d-8975-92db7918db67
+langcode: en
+status: true
+dependencies:
+  module:
+    - jumpstart_ui
+active_version: af90260ae5b7ec0d
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        code:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        academic_year:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        title:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        url:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+    fallback_metadata:
+      slot_definitions:
+        quarters:
+          title: Quarters
+          description: 'Quarters offered'
+        instructors:
+          title: Instructors
+          description: 'The list of instructors teaching the course'
+        description:
+          title: Description
+          description: 'The course description'
+label: 'Course List Item'
+id: sdc.jumpstart_ui.course_list
+provider: jumpstart_ui
+source: sdc
+source_local_id: 'jumpstart_ui:course_list'

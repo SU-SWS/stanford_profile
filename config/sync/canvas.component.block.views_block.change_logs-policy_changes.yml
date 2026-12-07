@@ -1,0 +1,27 @@
+uuid: 9f794b66-e0ab-4c07-8b60-56041d8dbd8c
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.change_logs
+  module:
+    - views
+active_version: c2dac0d684b32166
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:change_logs-policy_changes'
+        label: 'Change Logs: Policy Changes'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Change Logs: Policy Changes'
+id: block.views_block.change_logs-policy_changes
+provider: views
+source: block
+source_local_id: 'views_block:change_logs-policy_changes'

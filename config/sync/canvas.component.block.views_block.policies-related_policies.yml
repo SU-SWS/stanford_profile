@@ -1,0 +1,27 @@
+uuid: 634a31b3-7a81-40ed-b323-376747f4228e
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.policies
+  module:
+    - views
+active_version: a66ae86c14181b5f
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:policies-related_policies'
+        label: 'Policies: Related Policies'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Policies: Related Policies'
+id: block.views_block.policies-related_policies
+provider: views
+source: block
+source_local_id: 'views_block:policies-related_policies'

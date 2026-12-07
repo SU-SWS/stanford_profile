@@ -1,0 +1,27 @@
+uuid: e1c0d88c-7ddc-4fca-9a69-12c13801f37f
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_news
+  module:
+    - views
+active_version: dc99f8e69ad63ebd
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_news-related_person'
+        label: 'News: Person Related News'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'News: Person Related News'
+id: block.views_block.stanford_news-related_person
+provider: views
+source: block
+source_local_id: 'views_block:stanford_news-related_person'

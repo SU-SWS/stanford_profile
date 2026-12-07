@@ -1,0 +1,40 @@
+uuid: abc64111-503f-4153-8815-b968a0092e0c
+langcode: en
+status: true
+dependencies:
+  module:
+    - jumpstart_ui
+active_version: 455c412ea0e2401e
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        title:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+    fallback_metadata:
+      slot_definitions:
+        category:
+          title: Topic
+          description: 'The term from the basic page types taxonomy.'
+        description:
+          title: 'Page Description'
+          description: 'The page description'
+        page_image:
+          title: 'Page Image'
+          description: 'The page image from the page metadata.'
+        footer:
+          title: Footer
+          description: 'An open footer area.'
+label: 'Basic Page List'
+id: sdc.jumpstart_ui.basic_page_list
+provider: jumpstart_ui
+source: sdc
+source_local_id: 'jumpstart_ui:basic_page_list'

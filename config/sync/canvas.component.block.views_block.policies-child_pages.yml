@@ -1,0 +1,27 @@
+uuid: 58e9b0bf-35a0-4a14-8e0b-458096e358f2
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.policies
+  module:
+    - views
+active_version: a231af4e4347c558
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:policies-child_pages'
+        label: 'Policies: Child Policy Pages'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Policies: Child Policy Pages'
+id: block.views_block.policies-child_pages
+provider: views
+source: block
+source_local_id: 'views_block:policies-child_pages'

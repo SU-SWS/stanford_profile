@@ -1,0 +1,27 @@
+uuid: 9ec7c1e4-1f9d-4f33-a4aa-8b857879353c
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.taxonomy_term_pages
+  module:
+    - views
+active_version: dd21b5448a794a36
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:taxonomy_term_pages-people_terms'
+        label: 'Taxonomy Term Pages: People Term List'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Taxonomy Term Pages: People Term List'
+id: block.views_block.taxonomy_term_pages-people_terms
+provider: views
+source: block
+source_local_id: 'views_block:taxonomy_term_pages-people_terms'

@@ -1,0 +1,27 @@
+uuid: 60c731e3-1300-431a-b80a-79cf1c74bb40
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.media_content
+  module:
+    - views
+active_version: 3f1e03ff462a20cc
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:media_content-after_first_media'
+        label: 'After First Audio/Visual'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'After First Audio/Visual'
+id: block.views_block.media_content-after_first_media
+provider: views
+source: block
+source_local_id: 'views_block:media_content-after_first_media'

@@ -1,0 +1,27 @@
+uuid: 0afcdac3-93b1-4fab-9214-70c5d9e2f7fd
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.media_content
+  module:
+    - views
+active_version: 40d540b63455a6b3
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:media_content-related_person'
+        label: 'Audio/Visual Content: Contributors'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Audio/Visual Content: Contributors'
+id: block.views_block.media_content-related_person
+provider: views
+source: block
+source_local_id: 'views_block:media_content-related_person'

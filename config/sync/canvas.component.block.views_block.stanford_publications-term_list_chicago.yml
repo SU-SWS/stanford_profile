@@ -1,0 +1,27 @@
+uuid: 0e0938fe-bac2-4821-963e-faf54adcc8e7
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_publications
+  module:
+    - views
+active_version: 96214f16bbbc40bd
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_publications-term_list_chicago'
+        label: 'Publications: Taxonomy Term Page List'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Publications: Taxonomy Term Page List'
+id: block.views_block.stanford_publications-term_list_chicago
+provider: views
+source: block
+source_local_id: 'views_block:stanford_publications-term_list_chicago'

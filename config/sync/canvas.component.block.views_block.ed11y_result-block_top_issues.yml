@@ -1,0 +1,27 @@
+uuid: 7a00abcb-daeb-4500-b558-9974ffb281be
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.ed11y_result
+  module:
+    - views
+active_version: a6d6ca76706208f9
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:ed11y_result-block_top_issues'
+        label: 'Editoria11y - Most frequent alerts'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Editoria11y - Most frequent alerts'
+id: block.views_block.ed11y_result-block_top_issues
+provider: views
+source: block
+source_local_id: 'views_block:ed11y_result-block_top_issues'

@@ -1,0 +1,38 @@
+uuid: 48bd03fd-9f02-485e-a368-696d7ebbe249
+langcode: en
+status: true
+dependencies:
+  module:
+    - jumpstart_ui
+active_version: 2024ddd1e523ef66
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        name:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        path:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+    fallback_metadata:
+      slot_definitions: {  }
+label: 'Stanford Logo'
+id: sdc.jumpstart_ui.stanford_logo
+provider: jumpstart_ui
+source: sdc
+source_local_id: 'jumpstart_ui:stanford_logo'
