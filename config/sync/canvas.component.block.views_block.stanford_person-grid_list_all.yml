@@ -1,0 +1,26 @@
+uuid: bc0b9c1d-6a79-4402-8bd0-512049f25079
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_person
+  module:
+    - views
+active_version: 703fb3c53a534007
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_person-grid_list_all'
+        label: 'People: Grid - All Results'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'People: Grid - All Results'
+id: block.views_block.stanford_person-grid_list_all
+provider: views
+source: block
+source_local_id: 'views_block:stanford_person-grid_list_all'

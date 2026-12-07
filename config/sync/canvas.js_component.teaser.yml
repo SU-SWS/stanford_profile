@@ -1,0 +1,64 @@
+uuid: 27b6d3a3-2510-4465-992e-e3def9cb42d4
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.stanford_course
+    - node.type.stanford_event
+    - node.type.stanford_event_series
+    - node.type.stanford_media
+    - node.type.stanford_news
+    - node.type.stanford_opportunity
+    - node.type.stanford_page
+    - node.type.stanford_person
+    - node.type.stanford_policy
+    - node.type.stanford_publication
+  module:
+    - node
+machineName: teaser
+name: Teaser
+type: external
+required: {  }
+props:
+  heading:
+    type: string
+    title: Heading
+  headingBehavior:
+    type: string
+    enum:
+      - show
+      - hide
+      - remove
+    'meta:enum':
+      show: Display
+      hide: 'Visually hidden'
+      remove: Remove
+    title: 'Heading display'
+    examples:
+      - show
+  description:
+    type: string
+    contentMediaType: text/html
+    x-formatting-context: block
+    title: Description
+  items:
+    type: array
+    items:
+      type: object
+      $ref: 'json-schema-definitions://canvas.module/content-entity-reference'
+    title: Content
+  link:
+    type: string
+    format: uri-reference
+    title: Link
+  linkText:
+    type: string
+    title: 'Link text'
+    examples:
+      - 'View more'
+slots: {  }
+translatableStrings: {  }
+dataDependencies:
+  entityFields:
+    items:
+      - 'ℹ︎␜entity:node:stanford_course|stanford_event|stanford_event_series|stanford_media|stanford_news|stanford_opportunity|stanford_page|stanford_person|stanford_policy|stanford_publication␝title␞␟value'

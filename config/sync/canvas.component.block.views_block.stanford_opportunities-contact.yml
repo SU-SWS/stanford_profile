@@ -1,0 +1,27 @@
+uuid: 6add5da0-acc1-4137-806c-64565b84d3a3
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_opportunities
+  module:
+    - views
+active_version: 58f43053ec1547c4
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_opportunities-contact'
+        label: 'Opportunities: Contact Info'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Opportunities: Contact Info'
+id: block.views_block.stanford_opportunities-contact
+provider: views
+source: block
+source_local_id: 'views_block:stanford_opportunities-contact'

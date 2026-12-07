@@ -1,0 +1,38 @@
+uuid: bfa931a2-168e-4ae8-8cc1-3ecf98f5167c
+langcode: en
+status: true
+dependencies:
+  module:
+    - jumpstart_ui
+active_version: 2298a61ab583295b
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        modifier_class:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        external_link_text:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+    fallback_metadata:
+      slot_definitions: {  }
+label: 'Global Footer'
+id: sdc.jumpstart_ui.global_footer
+provider: jumpstart_ui
+source: sdc
+source_local_id: 'jumpstart_ui:global_footer'

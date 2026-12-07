@@ -1,0 +1,23 @@
+uuid: ae21cace-6028-426d-a441-d2e1feab48a8
+langcode: en
+status: true
+dependencies: {  }
+machineName: image
+name: Image
+type: external
+required:
+  - image
+props:
+  image:
+    type: object
+    $ref: 'json-schema-definitions://canvas.module/image'
+    title: Image
+    examples:
+      -
+        src: 'https://placehold.co/800x600@2x.png?alternateWidths=https%3A%2F%2Fplacehold.co%2F%7Bwidth%7Dx%7Bheight%7D%402x.png'
+        alt: 'Example image placeholder'
+        width: 800
+        height: 600
+slots: {  }
+translatableStrings: {  }
+dataDependencies: {  }

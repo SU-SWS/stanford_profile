@@ -1,0 +1,37 @@
+uuid: 999fb875-23fc-41e5-84e0-eff6fe3949ef
+langcode: en
+status: true
+dependencies: {  }
+machineName: blockquote
+name: Blockquote
+type: external
+required:
+  - textColor
+props:
+  text:
+    type: string
+    contentMediaType: text/html
+    x-formatting-context: block
+    title: Text
+    examples:
+      - 'Insert a quote...'
+  textColor:
+    type: string
+    enum:
+      - dark
+      - light
+    'meta:enum':
+      dark: Dark
+      light: Light
+    title: 'Text Color'
+    examples:
+      - dark
+  name:
+    type: string
+    title: Name
+  title:
+    type: string
+    title: Title
+slots: {  }
+translatableStrings: {  }
+dataDependencies: {  }

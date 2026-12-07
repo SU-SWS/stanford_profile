@@ -1,0 +1,92 @@
+uuid: 05fc4b90-380d-4d0a-a33e-e713594e8818
+langcode: en
+status: true
+dependencies: {  }
+machineName: banner
+name: Banner
+type: external
+required: {  }
+props:
+  image:
+    type: object
+    $ref: 'json-schema-definitions://canvas.module/image'
+    title: Image
+  superHeader:
+    type: string
+    title: 'Super header'
+  heading:
+    type: string
+    title: Heading
+    examples:
+      - 'Banner heading'
+  headingLevel:
+    type: string
+    enum:
+      - h2
+      - h3
+      - h4
+      - div
+    'meta:enum':
+      h2: 'Heading 2'
+      h3: 'Heading 3'
+      h4: 'Heading 4'
+      div: 'Not a heading'
+    title: 'Heading level'
+    examples:
+      - h2
+  hideHeading:
+    type: boolean
+    title: 'Hide heading visually'
+    description: 'Keep the heading for screen readers only.'
+    examples:
+      - false
+  body:
+    type: string
+    contentMediaType: text/html
+    x-formatting-context: block
+    title: Body
+  link:
+    type: string
+    format: uri-reference
+    title: Link
+  linkText:
+    type: string
+    title: 'Link text'
+    examples:
+      - 'Learn more'
+  overlayPosition:
+    type: string
+    enum:
+      - left
+      - center
+      - right
+    'meta:enum':
+      left: Left
+      center: Center
+      right: Right
+    title: 'Text position'
+    examples:
+      - left
+  overlayColor:
+    type: string
+    enum:
+      - '#000000'
+      - '#620059'
+      - '#016895'
+      - '#006B81'
+      - '#175E54'
+      - '#544948'
+    'meta:enum':
+      '#000000': Black
+      '#620059': Plum
+      '#016895': 'Sky dark'
+      '#006B81': Lagunita
+      '#175E54': 'Palo Alto'
+      '#544948': 'Stone dark'
+    title: 'Overlay color'
+    description: 'Background behind centered text.'
+    examples:
+      - '#000000'
+slots: {  }
+translatableStrings: {  }
+dataDependencies: {  }

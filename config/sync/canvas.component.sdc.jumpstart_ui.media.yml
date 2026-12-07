@@ -1,0 +1,37 @@
+uuid: fffdb412-10c8-4eab-993e-5494a2dceeff
+langcode: en
+status: true
+dependencies:
+  module:
+    - jumpstart_ui
+active_version: b8366944c58e4071
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        modifier_class:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+    fallback_metadata:
+      slot_definitions:
+        caption:
+          title: 'Media caption text'
+          description: 'Contains html markup'
+        image:
+          title: Image
+          description: 'absolute or relative'
+        link:
+          title: 'Media link'
+          description: 'What to link the media to'
+label: Media
+id: sdc.jumpstart_ui.media
+provider: jumpstart_ui
+source: sdc
+source_local_id: 'jumpstart_ui:media'

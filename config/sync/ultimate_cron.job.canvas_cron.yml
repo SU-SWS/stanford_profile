@@ -1,0 +1,29 @@
+uuid: fb623565-4fb7-40db-8b7b-050c6fb1c01b
+langcode: en
+status: true
+dependencies:
+  module:
+    - canvas
+title: 'Default cron handler'
+id: canvas_cron
+weight: 0
+module: canvas
+callback: 'canvas#cron'
+scheduler:
+  id: simple
+  configuration:
+    rules:
+      - '*/15+@ * * * *'
+launcher:
+  id: serial
+  configuration:
+    timeouts:
+      lock_timeout: 3600
+    launcher:
+      thread: 0
+logger:
+  id: database
+  configuration:
+    method: '3'
+    expire: 1209600
+    retain: 1000

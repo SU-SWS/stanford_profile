@@ -1,0 +1,31 @@
+uuid: eb20781b-e67d-497a-825b-e0377f542b5f
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.shortcuts
+    - canvas.component.block.system_menu_block.account
+    - canvas.component.block.system_menu_block.admin
+    - canvas.component.block.system_menu_block.courses-menu
+    - canvas.component.block.system_menu_block.footer
+    - canvas.component.block.system_menu_block.main
+    - canvas.component.block.system_menu_block.news-topics
+    - canvas.component.block.system_menu_block.stanford-event-types
+    - canvas.component.block.system_menu_block.stanford-person-type
+    - canvas.component.block.system_menu_block.stanford-publication-topics
+    - canvas.component.block.system_menu_block.tools
+name: Menus
+configEntityTypeId: component
+weight: 0
+items:
+  - block.shortcuts
+  - block.system_menu_block.account
+  - block.system_menu_block.admin
+  - block.system_menu_block.courses-menu
+  - block.system_menu_block.footer
+  - block.system_menu_block.main
+  - block.system_menu_block.news-topics
+  - block.system_menu_block.stanford-event-types
+  - block.system_menu_block.stanford-person-type
+  - block.system_menu_block.stanford-publication-topics
+  - block.system_menu_block.tools

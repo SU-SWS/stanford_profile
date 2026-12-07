@@ -1,0 +1,26 @@
+uuid: 8ea2acc4-4ec7-4084-9da4-00cad8b3e044
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_opportunities_filtered
+  module:
+    - views
+active_version: 7f0ec917423d78ec
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_opportunities_filtered-cards'
+        label: 'Opportunities - Filtered: Card Grid'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'Opportunities - Filtered: Card Grid'
+id: block.views_block.stanford_opportunities_filtered-cards
+provider: views
+source: block
+source_local_id: 'views_block:stanford_opportunities_filtered-cards'

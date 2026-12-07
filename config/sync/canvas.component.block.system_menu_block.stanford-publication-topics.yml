@@ -1,0 +1,27 @@
+uuid: a06dfd7f-1139-4ed6-8c13-27db514cc328
+langcode: en
+status: false
+dependencies:
+  config:
+    - system.menu.stanford-publication-topics
+  module:
+    - system
+active_version: 43dc2f32479437a2
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'system_menu_block:stanford-publication-topics'
+        label: 'Publication Topics'
+        label_display: '0'
+        provider: system
+        level: 1
+        depth: null
+        expand_all_items: false
+    fallback_metadata:
+      slot_definitions: null
+label: 'Publication Topics'
+id: block.system_menu_block.stanford-publication-topics
+provider: system
+source: block
+source_local_id: 'system_menu_block:stanford-publication-topics'

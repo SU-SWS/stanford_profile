@@ -1,0 +1,27 @@
+uuid: 3b1a1a4d-4c6d-4847-9c59-a689761f5fe1
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_news
+  module:
+    - views
+active_version: df931c3893c1be22
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_news-related_spotlights_filtered'
+        label: 'News: Related Spotlights - Filtered'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'News: Related Spotlights - Filtered'
+id: block.views_block.stanford_news-related_spotlights_filtered
+provider: views
+source: block
+source_local_id: 'views_block:stanford_news-related_spotlights_filtered'

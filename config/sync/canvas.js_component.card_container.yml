@@ -1,0 +1,101 @@
+uuid: e51e2d55-5185-4438-9a9d-897cfe359f14
+langcode: en
+status: true
+dependencies: {  }
+machineName: card_container
+name: 'Card Container'
+type: external
+required:
+  - layout
+  - textColor
+props:
+  preHeading:
+    type: string
+    title: 'Pre Heading'
+    examples:
+      - 'Featured services'
+  heading:
+    type: string
+    title: Heading
+    examples:
+      - 'What we offer.'
+  headingSize:
+    type: string
+    enum:
+      - extra_large
+      - large
+      - medium
+      - small
+    'meta:enum':
+      extra_large: 'Extra Large'
+      large: Large
+      medium: Medium
+      small: Small
+    title: 'Heading Size'
+    examples:
+      - large
+  textColor:
+    type: string
+    enum:
+      - dark
+      - light
+    'meta:enum':
+      dark: Dark
+      light: Light
+    title: 'Text Color'
+    examples:
+      - dark
+  headingPosition:
+    type: string
+    enum:
+      - left_aligned
+      - center_aligned
+      - right_aligned
+    'meta:enum':
+      left_aligned: 'Left aligned'
+      center_aligned: 'Center aligned'
+      right_aligned: 'Right aligned'
+    title: 'Heading Position'
+    examples:
+      - center_aligned
+  headingElement:
+    type: string
+    enum:
+      - h1
+      - h2
+      - h3
+      - h4
+      - h5
+      - h6
+    'meta:enum':
+      h1: h1
+      h2: h2
+      h3: h3
+      h4: h4
+      h5: h5
+      h6: h6
+    title: 'Heading Element'
+    examples:
+      - h2
+  layout:
+    type: string
+    enum:
+      - 50-50
+      - 33-33-33
+      - 50-25-25
+      - 25-25-50
+      - 25-25-25-25
+    'meta:enum':
+      50-50: 50-50
+      33-33-33: 33-33-33
+      50-25-25: 50-25-25
+      25-25-50: 25-25-50
+      25-25-25-25: 25-25-25-25
+    title: Layout
+    examples:
+      - 33-33-33
+slots:
+  content:
+    title: Content
+translatableStrings: {  }
+dataDependencies: {  }

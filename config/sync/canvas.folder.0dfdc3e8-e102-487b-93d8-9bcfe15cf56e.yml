@@ -1,0 +1,13 @@
+uuid: 0dfdc3e8-e102-487b-93d8-9bcfe15cf56e
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.views_block.change_logs-node_page_changes
+    - canvas.component.block.views_block.change_logs-policy_changes
+name: 'Changelog (Views)'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.views_block.change_logs-node_page_changes
+  - block.views_block.change_logs-policy_changes

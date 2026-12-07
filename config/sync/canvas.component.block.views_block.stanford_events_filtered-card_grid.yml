@@ -1,0 +1,26 @@
+uuid: 484889cb-7f49-4c6b-a310-8431f6857c1c
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_events_filtered
+  module:
+    - views
+active_version: a23382fedf7013b4
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_events_filtered-card_grid'
+        label: 'Events - Filtered: Card Grid'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'Events - Filtered: Card Grid'
+id: block.views_block.stanford_events_filtered-card_grid
+provider: views
+source: block
+source_local_id: 'views_block:stanford_events_filtered-card_grid'

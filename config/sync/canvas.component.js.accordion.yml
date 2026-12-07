@@ -1,0 +1,46 @@
+uuid: 09e129d1-a2d6-4e79-84ea-c44fe3ff0154
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.js_component.accordion
+  module:
+    - options
+active_version: 94b21ae0d728b1e4
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        borderColor:
+          required: false
+          field_type: list_string
+          field_storage_settings:
+            allowed_values_function: canvas_load_allowed_values_for_component_prop
+          field_instance_settings: {  }
+          field_widget: options_select
+          default_value:
+            -
+              value: gray_200
+          expression: ℹ︎list_string␟value
+          derived_schema_metadata: {  }
+        variant:
+          required: false
+          field_type: list_string
+          field_storage_settings:
+            allowed_values_function: canvas_load_allowed_values_for_component_prop
+          field_instance_settings: {  }
+          field_widget: options_select
+          default_value:
+            -
+              value: default
+          expression: ℹ︎list_string␟value
+          derived_schema_metadata: {  }
+    fallback_metadata:
+      slot_definitions:
+        items:
+          title: Items
+label: Accordion
+id: js.accordion
+provider: null
+source: js
+source_local_id: accordion

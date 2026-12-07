@@ -1,0 +1,45 @@
+uuid: 54a339de-2b88-4e0c-9bca-ed7b5eb7f038
+langcode: en
+status: true
+dependencies: {  }
+machineName: accordion-item
+name: 'Accordion Item'
+type: external
+required:
+  - title
+props:
+  title:
+    type: string
+    title: Title
+    examples:
+      - 'Accordion item title'
+  headingElement:
+    type: string
+    enum:
+      - h2
+      - h3
+      - h4
+      - h5
+      - h6
+    'meta:enum':
+      h2: h2
+      h3: h3
+      h4: h4
+      h5: h5
+      h6: h6
+    title: 'Heading Element'
+    examples:
+      - h3
+  defaultOpen:
+    type: boolean
+    title: 'Default Open'
+    examples:
+      - false
+  anchorId:
+    type: string
+    title: 'Anchor ID'
+slots:
+  content:
+    title: Content
+translatableStrings: {  }
+dataDependencies: {  }

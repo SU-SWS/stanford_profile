@@ -1,0 +1,61 @@
+uuid: f5a48cf3-4e05-41db-a894-03ffedc22172
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.js_component.wysiwyg
+    - filter.format.canvas_html_block
+    - filter.format.stanford_html
+  module:
+    - text
+active_version: f83555236c750839
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        body:
+          required: false
+          field_type: text_long
+          field_storage_settings: {  }
+          field_instance_settings:
+            allowed_formats:
+              - stanford_html
+          field_widget: text_textarea
+          default_value:
+            -
+              value: '<p>Enter some text...</p>'
+              format: stanford_html
+          expression: ℹ︎text_long␟processed
+          derived_schema_metadata:
+            string_shape:
+              contentMediaType: text/html
+              x-formatting-context: block
+    fallback_metadata:
+      slot_definitions: {  }
+  ca2f232995e77053:
+    settings:
+      prop_field_definitions:
+        body:
+          required: false
+          field_type: text_long
+          field_storage_settings: {  }
+          field_instance_settings:
+            allowed_formats:
+              - canvas_html_block
+          field_widget: text_textarea
+          default_value:
+            -
+              value: '<p>Enter some text...</p>'
+              format: canvas_html_block
+          expression: ℹ︎text_long␟processed
+          derived_schema_metadata:
+            string_shape:
+              contentMediaType: text/html
+              x-formatting-context: block
+    fallback_metadata:
+      slot_definitions: {  }
+label: WYSIWYG
+id: js.wysiwyg
+provider: null
+source: js
+source_local_id: wysiwyg

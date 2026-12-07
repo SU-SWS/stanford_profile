@@ -1,0 +1,30 @@
+uuid: d0f4dff4-4af7-4108-8ca6-d7e624acb6d7
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.js_component.video
+  module:
+    - file
+active_version: 316d1d12b81a0174
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        video:
+          required: true
+          field_type: file
+          field_storage_settings: {  }
+          field_instance_settings:
+            file_extensions: mp4
+          field_widget: file_generic
+          default_value: {  }
+          expression: 'ℹ︎file␟{src↝entity␜␜entity:file␝uri␞␟url}'
+          derived_schema_metadata: {  }
+    fallback_metadata:
+      slot_definitions: {  }
+label: Video
+id: js.video
+provider: null
+source: js
+source_local_id: video

@@ -1,0 +1,27 @@
+uuid: 87640aea-42e0-4cc6-89a8-f2a54e9c624a
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_events
+  module:
+    - views
+active_version: 6c7dabeddeebf5ea
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_events-list_page_filtered'
+        label: 'Events: Taxonomy Term Page List'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Events: Taxonomy Term Page List'
+id: block.views_block.stanford_events-list_page_filtered
+provider: views
+source: block
+source_local_id: 'views_block:stanford_events-list_page_filtered'

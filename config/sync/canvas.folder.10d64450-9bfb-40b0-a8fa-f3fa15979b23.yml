@@ -1,0 +1,17 @@
+uuid: 10d64450-9bfb-40b0-a8fa-f3fa15979b23
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.views_block.media_content-person_list
+    - canvas.component.block.views_block.people_filtered-grid_list_all
+    - canvas.component.block.views_block.stanford_person-grid_list_all
+    - canvas.component.block.views_block.stanford_person-term_page_grid
+name: 'People Lists (Views)'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.views_block.media_content-person_list
+  - block.views_block.people_filtered-grid_list_all
+  - block.views_block.stanford_person-grid_list_all
+  - block.views_block.stanford_person-term_page_grid

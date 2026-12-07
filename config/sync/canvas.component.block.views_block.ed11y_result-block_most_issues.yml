@@ -1,0 +1,27 @@
+uuid: 9ce6a156-0e30-4799-bb7d-bfbc425578f7
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.ed11y_result
+  module:
+    - views
+active_version: e9708270456fe3ce
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:ed11y_result-block_most_issues'
+        label: 'Editoria11y: Alerts: Block: Pages with the most'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Editoria11y: Alerts: Block: Pages with the most'
+id: block.views_block.ed11y_result-block_most_issues
+provider: views
+source: block
+source_local_id: 'views_block:ed11y_result-block_most_issues'

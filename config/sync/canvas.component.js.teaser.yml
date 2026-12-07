@@ -1,0 +1,181 @@
+uuid: 8fc97c31-dc62-484b-92a7-ab3c2780ce1f
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.js_component.teaser
+    - filter.format.stanford_html
+    - node.type.stanford_course
+  module:
+    - link
+    - node
+    - options
+    - text
+active_version: 70878dd5971787ef
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions:
+        heading:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        headingBehavior:
+          required: false
+          field_type: list_string
+          field_storage_settings:
+            allowed_values_function: canvas_load_allowed_values_for_component_prop
+          field_instance_settings: {  }
+          field_widget: options_select
+          default_value:
+            -
+              value: show
+          expression: ℹ︎list_string␟value
+          derived_schema_metadata: {  }
+        description:
+          required: false
+          field_type: text_long
+          field_storage_settings: {  }
+          field_instance_settings:
+            allowed_formats:
+              - stanford_html
+          field_widget: text_textarea
+          default_value: null
+          expression: ℹ︎text_long␟processed
+          derived_schema_metadata:
+            string_shape:
+              contentMediaType: text/html
+              x-formatting-context: block
+        items:
+          required: false
+          field_type: entity_reference
+          cardinality: -1
+          field_storage_settings:
+            target_type: node
+          field_instance_settings:
+            handler: default
+            handler_settings:
+              target_bundles: null
+          field_widget: entity_reference_autocomplete
+          default_value: null
+          expression: ℹ︎entity_reference␟entity
+          derived_schema_metadata: {  }
+        link:
+          required: false
+          field_type: link
+          field_storage_settings: {  }
+          field_instance_settings:
+            title: 0
+            link_type: 17
+          field_widget: link_default
+          default_value: null
+          expression: ℹ︎link␟url
+          derived_schema_metadata:
+            string_shape:
+              format: uri-reference
+        linkText:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value:
+            -
+              value: 'View more'
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+    fallback_metadata:
+      slot_definitions: {  }
+  295073ae31cfea94:
+    settings:
+      prop_field_definitions:
+        heading:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value: null
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+        headingBehavior:
+          required: false
+          field_type: list_string
+          field_storage_settings:
+            allowed_values_function: canvas_load_allowed_values_for_component_prop
+          field_instance_settings: {  }
+          field_widget: options_select
+          default_value:
+            -
+              value: show
+          expression: ℹ︎list_string␟value
+          derived_schema_metadata: {  }
+        description:
+          required: false
+          field_type: text_long
+          field_storage_settings: {  }
+          field_instance_settings:
+            allowed_formats:
+              - stanford_html
+          field_widget: text_textarea
+          default_value: null
+          expression: ℹ︎text_long␟processed
+          derived_schema_metadata:
+            string_shape:
+              contentMediaType: text/html
+              x-formatting-context: block
+        items:
+          required: false
+          field_type: entity_reference
+          cardinality: -1
+          field_storage_settings:
+            target_type: node
+          field_instance_settings:
+            handler: default
+            handler_settings:
+              target_bundles:
+                - stanford_course
+          field_widget: entity_reference_autocomplete
+          default_value: null
+          expression: ℹ︎entity_reference␟entity
+          derived_schema_metadata: {  }
+        link:
+          required: false
+          field_type: link
+          field_storage_settings: {  }
+          field_instance_settings:
+            title: 0
+            link_type: 17
+          field_widget: link_default
+          default_value: null
+          expression: ℹ︎link␟url
+          derived_schema_metadata:
+            string_shape:
+              format: uri-reference
+        linkText:
+          required: false
+          field_type: string
+          field_storage_settings: {  }
+          field_instance_settings: {  }
+          field_widget: string_textfield
+          default_value:
+            -
+              value: 'View more'
+          expression: ℹ︎string␟value
+          derived_schema_metadata:
+            string_shape: {  }
+    fallback_metadata:
+      slot_definitions: {  }
+label: Teaser
+id: js.teaser
+provider: null
+source: js
+source_local_id: teaser

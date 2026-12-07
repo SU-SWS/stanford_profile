@@ -1,0 +1,23 @@
+uuid: 5f905d8c-f8cf-48f0-a8b2-f3657583f7a4
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.views_block.stanford_events-cards
+    - canvas.component.block.views_block.stanford_events-list_page
+    - canvas.component.block.views_block.stanford_events-list_page_filtered
+    - canvas.component.block.views_block.stanford_events-more_events_block
+    - canvas.component.block.views_block.stanford_events-past_events_list_block
+    - canvas.component.block.views_block.stanford_events-schedule
+    - canvas.component.block.views_block.stanford_events_past-past_events_block
+name: 'Events Lists (Views)'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.views_block.stanford_events-cards
+  - block.views_block.stanford_events-list_page
+  - block.views_block.stanford_events-list_page_filtered
+  - block.views_block.stanford_events-more_events_block
+  - block.views_block.stanford_events-past_events_list_block
+  - block.views_block.stanford_events-schedule
+  - block.views_block.stanford_events_past-past_events_block

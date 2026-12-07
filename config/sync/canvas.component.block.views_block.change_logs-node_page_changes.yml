@@ -1,0 +1,27 @@
+uuid: 4d3b1e90-2b3f-41b8-8668-fdd38f219e28
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.change_logs
+  module:
+    - views
+active_version: eca54a517b58a4a2
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:change_logs-node_page_changes'
+        label: 'Change Logs: Node Page Changes'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Change Logs: Node Page Changes'
+id: block.views_block.change_logs-node_page_changes
+provider: views
+source: block
+source_local_id: 'views_block:change_logs-node_page_changes'

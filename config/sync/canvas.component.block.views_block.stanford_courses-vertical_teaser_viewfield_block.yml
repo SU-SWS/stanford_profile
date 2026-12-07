@@ -1,0 +1,26 @@
+uuid: 5cff8e01-f854-4b39-b04f-a98d505bf9d3
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_courses
+  module:
+    - views
+active_version: 1c265be5cb19e776
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_courses-vertical_teaser_viewfield_block'
+        label: 'Courses: Card Grid'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'Courses: Card Grid'
+id: block.views_block.stanford_courses-vertical_teaser_viewfield_block
+provider: views
+source: block
+source_local_id: 'views_block:stanford_courses-vertical_teaser_viewfield_block'

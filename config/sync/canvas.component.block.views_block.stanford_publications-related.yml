@@ -1,0 +1,27 @@
+uuid: 4c621dfb-78f1-4fc1-a1a6-4e8aa741ebb3
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_publications
+  module:
+    - views
+active_version: 805d29ce63af7b0e
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_publications-related'
+        label: 'Publications: Related Publications'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Publications: Related Publications'
+id: block.views_block.stanford_publications-related
+provider: views
+source: block
+source_local_id: 'views_block:stanford_publications-related'
