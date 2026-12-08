@@ -52,6 +52,18 @@
         {
             "type": "package",
             "package": {
+                "name": "turbojettechnologies/colorbox",
+                "version": "1.7.0",
+                "type": "drupal-library",
+                "dist": {
+                    "url": "https://github.com/TurbojetTechnologies/colorbox/archive/1.7.0.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
                 "name": "cure53/dompurify",
                 "version": "3.3.0",
                 "type": "drupal-library",
@@ -64,7 +76,6 @@
         }
     ],
     "conflict": {
-        "drupal/colorbox": ">=2.2.0",
         "drupal/migrate_plus": "<6.0.11"
     },
     "require": {
@@ -85,7 +96,7 @@
         "drupal/chosen": "^5.0",
         "drupal/ckeditor5_icons": "^1.1",
         "drupal/color_field": "^3.0",
-        "drupal/colorbox": "^2.0",
+        "drupal/colorbox": "^2.2",
         "drupal/colorbox_media_video": "^2.0",
         "drupal/components": "^3.0",
         "drupal/conditional_fields": "^4.0",
@@ -201,7 +212,6 @@
         "drupal/xmlsitemap": "^2.0",
         "league/oauth2-client": "^2.9",
         "noli42/chosen": "3.0.0",
-        "onlyextart/colorbox": "dev-master#e58476becbc89dc671093d1bcd9f99b2167fa8f7",
         "seboettg/citeproc-php": "2.4.1",
         "su-sws/ckeditor5_plugins": "^1.0",
         "su-sws/drupal-patches": "^11.2",
@@ -211,7 +221,8 @@
         "su-sws/stanford_media": "^11.3",
         "su-sws/stanford_migrate": "^9.4",
         "su-sws/stanford_profile_helper": "^11.1.1",
-        "su-sws/stanford_samlauth": "^2.0"
+        "su-sws/stanford_samlauth": "^2.0",
+        "turbojettechnologies/colorbox": "^1.7"
     },
     "config": {
         "sort-packages": true
