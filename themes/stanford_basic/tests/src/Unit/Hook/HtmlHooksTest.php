@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\stanford_basic\Unit\Hook;
 
+use Drupal\Core\Cache\Context\CacheContextsManager;
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\DependencyInjection\ContainerBuilder;
 use Drupal\Core\Config\ImmutableConfig;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Extension\ThemeSettingsProvider;
@@ -92,6 +94,14 @@ class HtmlHooksTest extends UnitTestCase {
   protected function setUp(): void {
     parent::setUp();
     $this->originalEnv = $_ENV;
+
+    // Cache::mergeContexts() validates contexts through the container inside
+    // an assert(), which only runs when zend.assertions is enabled (as in CI).
+    $cacheContextsManager = $this->createMock(CacheContextsManager::class);
+    $cacheContextsManager->method('assertValidTokens')->willReturn(TRUE);
+    $container = new ContainerBuilder();
+    $container->set('cache_contexts_manager', $cacheContextsManager);
+    \Drupal::setContainer($container);
 
     $this->pathMatcher = $this->createMock(PathMatcherInterface::class);
     $this->currentPathStack = $this->createMock(CurrentPathStack::class);
