@@ -1,0 +1,15 @@
+# Labels each pull request major, minor or patch from the change to the
+# version in stanford_profile.info.yml. The release workflow tags from
+# that label. See "Version label" in the stanford-caravan README.
+name: Version label
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  version-label:
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: SU-SWS/stanford-caravan/.github/workflows/version-label.yml@12.x
