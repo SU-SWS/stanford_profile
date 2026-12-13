@@ -11,6 +11,7 @@ use Drupal\user\Entity\Role;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\ClientException;
 use GuzzleHttp\Exception\GuzzleException;
+use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Stream;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -141,6 +142,10 @@ class SiteSettingsTest extends KernelTestBase {
 
     drupal_flush_all_caches();
 
+    // Fetch from SNOW even though this isn't an ACSF environment.
+    $this->setSetting('stanford_profile_snow_test', TRUE);
+    $this->container->set('logger.channel.stanford_profile', $this->createMock(LoggerChannelInterface::class));
+
     $data = json_encode([
       'result' => [
         [
@@ -184,7 +189,7 @@ class SiteSettingsTest extends KernelTestBase {
   protected function runInstallTask($throw_guzzle_exception = NULL) {
     $this->container->set('http_client', $this->getMockGuzzle($throw_guzzle_exception));
     $this->container->set('logger.channel.stanford_profile', $this->createMock(LoggerChannelInterface::class));
-    $plugin = TestSiteSettings::create($this->container, [], '', []);
+    $plugin = SiteSettings::create($this->container, [], '', []);
     $install_state['forms']['install_configure_form']['site_name'] = 'foo bar';
     $plugin->runTask($install_state);
   }
@@ -220,8 +225,23 @@ class SiteSettingsTest extends KernelTestBase {
         break;
     }
 
+    $client->method('send')
+      ->willReturn($this->getTokenResponse(['access_token' => 'foo-token', 'token_type' => 'Bearer']));
     $client->method('request')->willReturn($response);
     return $client;
+  }
+
+  /**
+   * Get a token endpoint response.
+   *
+   * @param array $data
+   *   Response data.
+   *
+   * @return \GuzzleHttp\Psr7\Response
+   *   Response object.
+   */
+  protected function getTokenResponse(array $data) {
+    return new Response(200, ['Content-Type' => 'application/json'], json_encode($data));
   }
 
   /**
@@ -304,6 +324,97 @@ class SiteSettingsTest extends KernelTestBase {
   }
 
   /**
+   * By default the API request uses HTTP basic auth.
+   */
+  public function testBasicAuth() {
+    $this->setSetting('stanford_profile_snow_api_user', 'foo-user');
+    $this->setSetting('stanford_profile_snow_api_pass', 'foo-pass');
+
+    $response = $this->createMock(ResponseInterface::class);
+    $response->method('getBody')->willReturnReference($this->guzzleResponse);
+
+    $requests = [];
+    $client = $this->createMock(ClientInterface::class);
+    $client->expects($this->never())->method('send');
+    $client->method('request')
+      ->willReturnCallback(function ($method, $uri, $options) use (&$requests, $response) {
+        $requests[] = [$method, $uri, $options];
+        return $response;
+      });
+    $this->container->set('http_client', $client);
+
+    $plugin = SiteSettings::create($this->container, [], '', []);
+    $install_state['forms']['install_configure_form']['site_name'] = 'foo bar';
+    $plugin->runTask($install_state);
+
+    $this->assertCount(1, $requests);
+    $this->assertEquals('GET', $requests[0][0]);
+    $this->assertEquals(['foo-user', 'foo-pass'], $requests[0][2]['auth']);
+    $this->assertArrayNotHasKey('Authorization', $requests[0][2]['headers']);
+
+    drupal_flush_all_caches();
+    $this->assertEquals('foo bar', \Drupal::config('system.site')->get('name'));
+  }
+
+  /**
+   * The API request uses the OAuth2 token as a bearer token.
+   */
+  public function testBearerToken() {
+    $this->setSetting('stanford_profile_snow_auth', SiteSettings::AUTH_OAUTH);
+    $response = $this->createMock(ResponseInterface::class);
+    $response->method('getBody')->willReturnReference($this->guzzleResponse);
+
+    $token_requests = [];
+    $requests = [];
+    $client = $this->createMock(ClientInterface::class);
+    $client->method('send')
+      ->willReturnCallback(function (RequestInterface $request) use (&$token_requests) {
+        $token_requests[] = $request;
+        return $this->getTokenResponse(['access_token' => 'foo-token']);
+      });
+    $client->method('request')
+      ->willReturnCallback(function ($method, $uri, $options) use (&$requests, $response) {
+        $requests[] = [$method, $uri, $options];
+        return $response;
+      });
+    $this->container->set('http_client', $client);
+
+    $plugin = SiteSettings::create($this->container, [], '', []);
+    $install_state['forms']['install_configure_form']['site_name'] = 'foo bar';
+    $plugin->runTask($install_state);
+
+    $this->assertCount(1, $token_requests);
+    $this->assertEquals('POST', $token_requests[0]->getMethod());
+    $this->assertEquals(SiteSettings::SNOW_TOKEN_URL, (string) $token_requests[0]->getUri());
+    parse_str((string) $token_requests[0]->getBody(), $token_params);
+    $this->assertEquals('client_credentials', $token_params['grant_type']);
+
+    $this->assertCount(1, $requests);
+    $this->assertEquals('GET', $requests[0][0]);
+    $this->assertEquals('Bearer foo-token', $requests[0][2]['headers']['Authorization']);
+    $this->assertArrayNotHasKey('auth', $requests[0][2]);
+  }
+
+  /**
+   * If the token endpoint returns an error, no changes will be made.
+   */
+  public function testMissingToken() {
+    $this->setSetting('stanford_profile_snow_auth', SiteSettings::AUTH_OAUTH);
+    $client = $this->createMock(ClientInterface::class);
+    $client->method('send')
+      ->willReturn($this->getTokenResponse(['error' => 'access_denied']));
+    $client->expects($this->never())->method('request');
+    $this->container->set('http_client', $client);
+
+    $plugin = SiteSettings::create($this->container, [], '', []);
+    $install_state['forms']['install_configure_form']['site_name'] = 'foo bar';
+    $plugin->runTask($install_state);
+
+    drupal_flush_all_caches();
+    $this->assertEmpty(\Drupal::config('system.site')->get('name'));
+  }
+
+  /**
    * If exceptions are thrown, the service should be able to handle it.
    */
   public function testExceptions() {
@@ -318,20 +429,6 @@ class SiteSettingsTest extends KernelTestBase {
     drupal_flush_all_caches();
     $this->assertEmpty(\Drupal::config('system.site')->get('name'));
     $this->assertEmpty(\Drupal::config('system.site')->get('mail'));
-  }
-
-}
-
-/**
- * Test class.
- */
-class TestSiteSettings extends SiteSettings {
-
-  /**
-   * {@inheritDoc}
-   */
-  protected static function isAhEnv() {
-    return TRUE;
   }
 
 }

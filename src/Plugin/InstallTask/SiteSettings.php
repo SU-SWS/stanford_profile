@@ -2,6 +2,7 @@
 
 namespace Drupal\stanford_profile\Plugin\InstallTask;
 
+use Acquia\DrupalEnvironmentDetector\AcquiaDrupalEnvironmentDetector;
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Logger\LoggerChannelInterface;
@@ -14,6 +15,7 @@ use Drupal\stanford_profile\Attribute\InstallTask;
 use Drupal\stanford_profile\InstallTaskBase;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\GuzzleException;
+use League\OAuth2\Client\Provider\GenericProvider;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
@@ -30,7 +32,22 @@ class SiteSettings extends InstallTaskBase implements ContainerFactoryPluginInte
   /**
    * Service now api endpoint.
    */
-  const SNOW_API = 'https://stanford.service-now.com/api/stu/su_acsf_site_requester_information/requestor';
+  const SNOW_API = 'https://stanforddev.service-now.com/api/stu/su_acsf_site_requester_information/requestor';
+
+  /**
+   * Service now OAuth2 token endpoint.
+   */
+  const SNOW_TOKEN_URL = 'https://stanforddev.service-now.com/oauth_token.do';
+
+  /**
+   * Authenticate to the SNOW API with HTTP basic auth.
+   */
+  const AUTH_BASIC = 'basic';
+
+  /**
+   * Authenticate to the SNOW API with an OAuth2 bearer token.
+   */
+  const AUTH_OAUTH = 'oauth';
 
   /**
    * Guzzle service.
@@ -100,7 +117,7 @@ class SiteSettings extends InstallTaskBase implements ContainerFactoryPluginInte
   /**
    * {@inheritDoc}
    */
-  public function runTask(array &$install_state) {
+  public function runTask(array &$install_state): void {
     $this->state->set('nobots', TRUE);
     $this->state->set('stanford-created', time());
 
@@ -117,7 +134,8 @@ class SiteSettings extends InstallTaskBase implements ContainerFactoryPluginInte
       }
     }
 
-    if (!static::isAhEnv()) {
+    $fetch_from_snow = Settings::get('stanford_profile_snow_test', FALSE) || AcquiaDrupalEnvironmentDetector::isAcsfEnv();
+    if (!$fetch_from_snow) {
       return;
     }
     // @codeCoverageIgnoreEnd
@@ -171,6 +189,7 @@ class SiteSettings extends InstallTaskBase implements ContainerFactoryPluginInte
    * @throws \Drupal\Core\Entity\EntityStorageException
    */
   protected function addSiteOwner($sunet, $email) {
+    /** @var \Drupal\user\UserInterface $new_user */
     $new_user = $this->entityTypeManager->getStorage('user')->create([
       'name' => $sunet,
       'pass' => $this->passwordGenerator->generate(),
@@ -191,18 +210,16 @@ class SiteSettings extends InstallTaskBase implements ContainerFactoryPluginInte
    * @return array|null
    *   Returned data if any exist.
    */
-  protected function getSnowData($site_name) {
+  protected function getSnowData($site_name): ?array {
     $api_url = Settings::get('stanford_profile_snow_api_url', self::SNOW_API);
     try {
-      $response = $this->client->request('GET', $api_url, [
+      $options = [
         'query' => ['website_address' => $site_name],
-        'auth' => [
-          Settings::get('stanford_profile_snow_api_user'),
-          Settings::get('stanford_profile_snow_api_pass'),
-        ],
-      ]);
+        'headers' => ['Accept' => 'application/json'],
+      ];
+      $response = $this->client->request('GET', $api_url, $this->addSnowAuth($options));
 
-      $response = json_decode((string) $response->getBody(), TRUE);
+      $response = json_decode((string) $response->getBody(), TRUE, 512, JSON_THROW_ON_ERROR);
 
       // If the response body was not a json string.
       if (!is_array($response)) {
@@ -234,6 +251,65 @@ class SiteSettings extends InstallTaskBase implements ContainerFactoryPluginInte
         return $this->getSnowData('default');
       }
     }
+    return NULL;
+  }
+
+  /**
+   * Add the SNOW API credentials to the request options.
+   *
+   * The $settings['stanford_profile_snow_auth'] setting picks the method:
+   * 'basic' (default) for HTTP basic auth, or 'oauth' for an OAuth2 bearer
+   * token. Both use the stanford_profile_snow_api_user and
+   * stanford_profile_snow_api_pass settings as the credentials.
+   *
+   * @param array $options
+   *   Guzzle request options.
+   *
+   * @return array
+   *   Request options with the credentials added.
+   *
+   * @throws \League\OAuth2\Client\Provider\Exception\IdentityProviderException
+   *   If the token endpoint returns an error.
+   * @throws \GuzzleHttp\Exception\GuzzleException
+   *   If the token request fails.
+   */
+  protected function addSnowAuth(array $options): array {
+    $method = Settings::get('stanford_profile_snow_auth', self::AUTH_BASIC);
+    if ($method === self::AUTH_OAUTH) {
+      $options['headers']['Authorization'] = 'Bearer ' . $this->getSnowAccessToken();
+      return $options;
+    }
+
+    $options['auth'] = [
+      Settings::get('stanford_profile_snow_api_user'),
+      Settings::get('stanford_profile_snow_api_pass'),
+    ];
+    return $options;
+  }
+
+  /**
+   * Get an OAuth2 access token for the SNOW API.
+   *
+   * Uses the client credentials grant.
+   *
+   * @return string
+   *   Access token.
+   *
+   * @throws \League\OAuth2\Client\Provider\Exception\IdentityProviderException
+   *   If the token endpoint returns an error.
+   * @throws \GuzzleHttp\Exception\GuzzleException
+   *   If the token request fails.
+   */
+  protected function getSnowAccessToken(): string {
+    $provider = new GenericProvider([
+      'clientId' => Settings::get('stanford_profile_snow_api_user'),
+      'clientSecret' => Settings::get('stanford_profile_snow_api_pass'),
+      'urlAccessToken' => Settings::get('stanford_profile_snow_token_url', self::SNOW_TOKEN_URL),
+      // Only the token endpoint is used, but the provider requires these.
+      'urlAuthorize' => '',
+      'urlResourceOwnerDetails' => '',
+    ], ['httpClient' => $this->client]);
+    return $provider->getAccessToken('client_credentials')->getToken();
   }
 
   /**
