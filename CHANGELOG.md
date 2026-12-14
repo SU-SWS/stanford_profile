@@ -1,5 +1,10 @@
 # Stanford Profile
 
+13.2.1
+-------------------------------------------------------------------------------
+_Release Date: 2026-12-14_
+- Use a static menu_link patch on sws-devguide instead of the merge request diff
+
 13.2.0
 -------------------------------------------------------------------------------
 _Release Date: 2026-12-14_
