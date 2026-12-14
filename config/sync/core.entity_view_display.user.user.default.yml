@@ -11,6 +11,11 @@ targetEntityType: user
 bundle: user
 mode: default
 content:
+  masquerade:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 50
+    region: content
   member_for:
     settings: {  }
     third_party_settings: {  }
@@ -25,4 +30,5 @@ content:
     weight: 6
     region: content
 hidden:
+  created: true
   search_api_excerpt: true

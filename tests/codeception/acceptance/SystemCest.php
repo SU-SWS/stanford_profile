@@ -16,7 +16,7 @@ class SystemCest {
     $I->runDrush('xmlsitemap:rebuild');
     $I->logInWithRole('administrator');
     $I->amOnPage('/admin/reports/status');
-    $I->canSee('11.4', '.system-status-general-info');
+    $I->canSee('11.5', '.system-status-general-info');
     if ($I->grabMultiple('.system-status-counter--error')) {
       $error_count = \Drupal::moduleHandler()
         ->moduleExists('config_inspector') ? '2 Errors' : '1 Error';
