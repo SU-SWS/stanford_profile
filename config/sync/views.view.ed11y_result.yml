@@ -4899,17 +4899,15 @@ display:
       group_by: false
       display_description: ''
       header:
-        area_text_custom:
-          id: area_text_custom
+        editoria11y_alert_heading:
+          id: editoria11y_alert_heading
           table: views
-          field: area_text_custom
+          field: editoria11y_alert_heading
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: text_custom
+          plugin_id: editoria11y_alert_heading
           empty: true
-          content: '<h1>Pages with alert "{{ result_name }}"</h1>'
-          tokenize: true
       footer:
         area_text_custom:
           id: area_text_custom

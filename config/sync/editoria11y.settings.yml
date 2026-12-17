@@ -8,6 +8,8 @@ ignore_elements: 'nav, .ds-entity--node, .menu-block'
 panel_no_cover: ''
 embedded_content_warning: .media.embeddable
 download_links: 'false'
+bad_link_sources: ''
+subheading_max_words: 300
 link_strings_new_windows: ''
 ignore_link_strings: ''
 link_ignore_selector: 'svg.ext, svg.mailto, .link-purpose-text'
@@ -29,6 +31,4 @@ live_h3: ''
 live_h4: ''
 hide_edit_links: ''
 ck5_table_headers: row
-tests_off: 'CONTRAST_WARNING_GRAPHIC,LINK_CLICK_HERE,LINK_IMAGE_ALT,LINK_NEW_TAB,LINK_UNPRONOUNCEABLE,QA_DOCUMENT'
-ignore_containers: .su-secondary-nav
-allow_overflow: ''
+tests_off: 'CONTRAST_WARNING_GRAPHIC,LINK_CLICK_HERE,HREF_UNALIASED,LINK_IMAGE_ALT,LINK_NEW_TAB,LINK_UNPRONOUNCEABLE,QA_DOCUMENT,QA_NO_SUBHEADINGS'
