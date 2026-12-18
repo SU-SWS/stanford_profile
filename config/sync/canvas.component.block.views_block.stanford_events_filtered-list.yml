@@ -1,0 +1,26 @@
+uuid: bac97904-99a1-4896-be09-3094f515a0e5
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_events_filtered
+  module:
+    - views
+active_version: bfec5588d6d5c3c9
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_events_filtered-list'
+        label: 'Events - Filtered: List'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'Events - Filtered: List'
+id: block.views_block.stanford_events_filtered-list
+provider: views
+source: block
+source_local_id: 'views_block:stanford_events_filtered-list'

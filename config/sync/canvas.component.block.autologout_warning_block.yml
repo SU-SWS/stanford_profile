@@ -1,0 +1,22 @@
+uuid: 02e277aa-97d3-48fb-b111-65adfb5aa407
+langcode: en
+status: true
+dependencies:
+  module:
+    - autologout
+active_version: 9938e399de690f77
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: autologout_warning_block
+        label: 'Automated logout info'
+        label_display: '0'
+        provider: autologout
+    fallback_metadata:
+      slot_definitions: null
+label: 'Automated logout info'
+id: block.autologout_warning_block
+provider: autologout
+source: block
+source_local_id: autologout_warning_block

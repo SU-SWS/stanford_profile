@@ -1,0 +1,27 @@
+uuid: f97f2e9f-349f-4e22-8f97-f6a7399a145d
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_news
+  module:
+    - views
+active_version: b17d89882297de92
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_news-term_block'
+        label: 'News: Taxonomy Term Page List'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'News: Taxonomy Term Page List'
+id: block.views_block.stanford_news-term_block
+provider: views
+source: block
+source_local_id: 'views_block:stanford_news-term_block'

@@ -1,0 +1,27 @@
+uuid: 98ab7345-02db-4f86-9e97-77280c7d0964
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_publications
+  module:
+    - views
+active_version: 140ee09621e6f51a
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_publications-pub_type'
+        label: 'Publications: Publication Type'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Publications: Publication Type'
+id: block.views_block.stanford_publications-pub_type
+provider: views
+source: block
+source_local_id: 'views_block:stanford_publications-pub_type'

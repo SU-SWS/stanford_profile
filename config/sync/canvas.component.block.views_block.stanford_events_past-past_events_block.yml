@@ -1,0 +1,27 @@
+uuid: 563cfb05-5aa7-40df-9776-6bb489ece498
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_events_past
+  module:
+    - views
+active_version: 59f7d7767a740b63
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_events_past-past_events_block'
+        label: 'Past Events'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Past Events'
+id: block.views_block.stanford_events_past-past_events_block
+provider: views
+source: block
+source_local_id: 'views_block:stanford_events_past-past_events_block'

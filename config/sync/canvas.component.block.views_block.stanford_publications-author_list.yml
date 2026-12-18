@@ -1,0 +1,27 @@
+uuid: f1d24ba5-85eb-49fb-8e12-74bc222a1c1c
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_publications
+  module:
+    - views
+active_version: 1db175e61391a695
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_publications-author_list'
+        label: 'Publications: Author&#039;s List APA'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Publications: Author&#039;s List APA'
+id: block.views_block.stanford_publications-author_list
+provider: views
+source: block
+source_local_id: 'views_block:stanford_publications-author_list'

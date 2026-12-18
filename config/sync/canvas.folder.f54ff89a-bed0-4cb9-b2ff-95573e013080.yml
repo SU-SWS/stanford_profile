@@ -1,0 +1,21 @@
+uuid: f54ff89a-bed0-4cb9-b2ff-95573e013080
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.views_block.stanford_publications-apa_list
+    - canvas.component.block.views_block.stanford_publications-author_list
+    - canvas.component.block.views_block.stanford_publications-chicago_list
+    - canvas.component.block.views_block.stanford_publications-pub_type
+    - canvas.component.block.views_block.stanford_publications-related
+    - canvas.component.block.views_block.stanford_publications-term_list_chicago
+name: 'Publication (Views)'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.views_block.stanford_publications-apa_list
+  - block.views_block.stanford_publications-author_list
+  - block.views_block.stanford_publications-chicago_list
+  - block.views_block.stanford_publications-pub_type
+  - block.views_block.stanford_publications-related
+  - block.views_block.stanford_publications-term_list_chicago

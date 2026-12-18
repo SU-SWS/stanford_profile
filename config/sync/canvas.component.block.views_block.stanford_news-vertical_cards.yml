@@ -1,0 +1,26 @@
+uuid: f9742670-1e96-457c-a8d7-7e9fb64b7ed0
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_news
+  module:
+    - views
+active_version: 6b991cac8225f3e0
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_news-vertical_cards'
+        label: 'News: News Card Grid'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'News: News Card Grid'
+id: block.views_block.stanford_news-vertical_cards
+provider: views
+source: block
+source_local_id: 'views_block:stanford_news-vertical_cards'

@@ -1,0 +1,26 @@
+uuid: 6b01e790-9a9c-4851-bd9d-02a486d919b9
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_opportunities
+  module:
+    - views
+active_version: 505ebcabec757c40
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_opportunities-list'
+        label: 'Opportunities: Default List'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'Opportunities: Default List'
+id: block.views_block.stanford_opportunities-list
+provider: views
+source: block
+source_local_id: 'views_block:stanford_opportunities-list'

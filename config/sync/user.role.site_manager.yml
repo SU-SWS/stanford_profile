@@ -51,6 +51,7 @@ dependencies:
   module:
     - block_content
     - book
+    - canvas_headless
     - config_pages
     - content_lock
     - contextual
@@ -87,6 +88,7 @@ weight: -3
 is_admin: false
 permissions:
   - 'access administration pages'
+  - 'access canvas headless preview'
   - 'access content overview'
   - 'access contextual links'
   - 'access entity usage statistics'
@@ -98,6 +100,7 @@ permissions:
   - 'add citation entities'
   - 'add content to books'
   - 'administer book outlines'
+  - 'administer canvas headless frontends'
   - 'administer citation entities'
   - 'administer main menu items'
   - 'administer news-topics menu items'

@@ -1,0 +1,21 @@
+uuid: 64263140-87e4-48e3-b25f-799a76ef0c07
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.views_block.stanford_opportunities-cards
+    - canvas.component.block.views_block.stanford_opportunities-contact
+    - canvas.component.block.views_block.stanford_opportunities-list
+    - canvas.component.block.views_block.stanford_opportunities-type_units
+    - canvas.component.block.views_block.stanford_opportunities_filtered-cards
+    - canvas.component.block.views_block.stanford_opportunities_filtered-list_page
+name: 'Opportunities (Views)'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.views_block.stanford_opportunities-cards
+  - block.views_block.stanford_opportunities-contact
+  - block.views_block.stanford_opportunities-list
+  - block.views_block.stanford_opportunities-type_units
+  - block.views_block.stanford_opportunities_filtered-cards
+  - block.views_block.stanford_opportunities_filtered-list_page

@@ -1,0 +1,14 @@
+uuid: 4d7ba554-e753-4d12-b359-0fd5c566628b
+langcode: en
+status: true
+dependencies:
+  module:
+    - canvas
+id: canvas_pages
+label: 'Canvas pages'
+type: 'canonical_entities:canvas_page'
+pattern: '/[canvas_page:menu-link:parent:url:relative]/[canvas_page:title]'
+selection_criteria: {  }
+selection_logic: and
+weight: 0
+relationships: {  }

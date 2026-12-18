@@ -1,0 +1,27 @@
+uuid: e893d308-71e9-4ec1-98f7-106caf34a138
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.taxonomy_term_pages
+  module:
+    - views
+active_version: 62e5bc58baf7c804
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:taxonomy_term_pages-results_for'
+        label: 'Taxonomy Term Pages: &quot;Results For&quot; Block'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+        exposed: {  }
+    fallback_metadata:
+      slot_definitions: null
+label: 'Taxonomy Term Pages: &quot;Results For&quot; Block'
+id: block.views_block.taxonomy_term_pages-results_for
+provider: views
+source: block
+source_local_id: 'views_block:taxonomy_term_pages-results_for'

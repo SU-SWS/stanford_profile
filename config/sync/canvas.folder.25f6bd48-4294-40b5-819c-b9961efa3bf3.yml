@@ -1,0 +1,13 @@
+uuid: 25f6bd48-4294-40b5-819c-b9961efa3bf3
+langcode: en
+status: true
+dependencies:
+  config:
+    - canvas.component.block.views_block.policies-child_pages
+    - canvas.component.block.views_block.policies-related_policies
+name: 'Policy (Views)'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.views_block.policies-child_pages
+  - block.views_block.policies-related_policies

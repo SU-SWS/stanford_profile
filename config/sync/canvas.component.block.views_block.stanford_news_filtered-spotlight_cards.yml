@@ -1,0 +1,26 @@
+uuid: 41fd34f6-2ab6-47aa-b91a-001544817d73
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_news_filtered
+  module:
+    - views
+active_version: 0ef41d49b1bff947
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_news_filtered-spotlight_cards'
+        label: 'News - Filtered: Spotlights - Card Grid'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'News - Filtered: Spotlights - Card Grid'
+id: block.views_block.stanford_news_filtered-spotlight_cards
+provider: views
+source: block
+source_local_id: 'views_block:stanford_news_filtered-spotlight_cards'

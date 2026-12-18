@@ -1,0 +1,26 @@
+uuid: 41130e35-9352-4d31-af33-493c7408298e
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.stanford_publications
+  module:
+    - views
+active_version: 392f47b5313d908c
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: 'views_block:stanford_publications-chicago_list'
+        label: 'Publications: Chicago List'
+        label_display: '0'
+        provider: views
+        views_label: ''
+        items_per_page: null
+    fallback_metadata:
+      slot_definitions: null
+label: 'Publications: Chicago List'
+id: block.views_block.stanford_publications-chicago_list
+provider: views
+source: block
+source_local_id: 'views_block:stanford_publications-chicago_list'

@@ -1,0 +1,34 @@
+uuid: 834623e3-aeb1-4fd4-b58c-6be03f1cedb8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.canvas_page.field_menulink
+  module:
+    - canvas
+    - menu_link
+id: canvas_page.canvas_page.field_menulink
+field_name: field_menulink
+entity_type: canvas_page
+bundle: canvas_page
+label: 'Menu settings'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  available_menus:
+    main: main
+    admin: '0'
+    courses-menu: '0'
+    stanford-event-types: '0'
+    footer: '0'
+    stanford-person-type: '0'
+    stanford-publication-topics: '0'
+    tools: '0'
+    news-topics: '0'
+    account: '0'
+  default_menu_parent: 'main:'
+  default_expanded: true
+field_type: menu_link
