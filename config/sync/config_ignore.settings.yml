@@ -3,6 +3,10 @@ _core:
 mode: simple
 ignored_config_entities:
   - 'block.block.*'
+  - 'canvas.component.*'
+  - 'canvas.folder.*'
+  - 'canvas.js_component.*'
+  - canvas_headless.settings
   - 'core.extension:theme'
   - 'google_tag.container.*'
   - 'next.next_entity_type_config.*'
@@ -10,6 +14,7 @@ ignored_config_entities:
   - 'samlauth.authentication:map_users_roles'
   - 'stage_file_proxy.settings:origin'
   - 'stage_file_proxy.settings:origin_dir'
+  - stanford_canvas.settings
   - 'system.action.user_add_role_action.custm_*'
   - 'system.action.user_remove_role_action.custm_*'
   - 'system.theme:default'
